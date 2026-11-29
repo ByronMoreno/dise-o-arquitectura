@@ -1,0 +1,52 @@
+// Configuración de plugins para Spring Boot y Java
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.2.5'
+    id 'io.spring.dependency-management' version '1.1.4'
+}
+
+group = 'com.solid.ejemplo'
+version = '0.0.1-SNAPSHOT'
+
+// Configuración de compatibilidad con Java 21
+java {
+    sourceCompatibility = '21'
+}
+
+// Configuración para que Lombok funcione correctamente con el procesador de anotaciones
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+// Repositorios de dependencias
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Starter para crear aplicaciones web RESTful con Spring MVC
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // Starter para persistencia de datos con Spring Data JPA y Hibernate
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // Starter para validación de datos en DTOs (@NotNull, @NotBlank, etc.)
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    // Driver JDBC para conexión con la base de datos PostgreSQL
+    runtimeOnly 'org.postgresql:postgresql'
+
+    // Librería Lombok para reducir código boilerplate (getters, setters, constructores, builder)
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // Dependencia para pruebas unitarias y de integración
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+// Configuración de tareas de test usando JUnit Platform
+tasks.named('test') {
+    useJUnitPlatform()
+}

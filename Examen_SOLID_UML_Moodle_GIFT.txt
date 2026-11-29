@@ -1,0 +1,226 @@
+// ==========================================
+// BANCO DE PREGUNTAS PARA MOODLE (FORMATO GIFT)
+// Materia: Diseño y Desarrollo de Software
+// Temas: Conceptos de Diseño, Calidad, SOLID, UML (Casos de Uso y Clases)
+// Total: 30 Preguntas
+// ==========================================
+
+$CATEGORY: $course$/Examen_Semana_6
+
+// --- BLOQUE 1: Fundamentos, Proceso de Diseño y Atributos de Calidad ---
+
+::P01_Arquitectura_vs_Analisis::[html]<p>Un equipo recibe el siguiente requerimiento: <i>"El sistema debe procesar hasta 5,000 transacciones concurrentes en fechas pico sin degradar el tiempo de respuesta a más de 2 segundos, persistiendo los datos con consistencia eventual."</i><br>¿En qué fase y nivel de abstracción se decide <b>principalmente</b> cómo resolver esto?</p>{
+    ~En el Análisis de requisitos del negocio.
+    =En la Arquitectura de Software, porque define estilos de distribución y atributos de calidad no funcionales. #Correcto. Aborda requerimientos no funcionales y decisiones estructurales globales.
+    ~En el Diseño detallado de clases y algoritmos internos.
+    ~En la Fase de Pruebas de integración.
+}
+
+::P02_Acoplamiento_Patologico::[html]<p>Analice la siguiente afirmación: <i>"El Módulo A accede directamente a variables privadas del Módulo B mediante reflexión, y si cambia el formato interno del archivo que lee B, el Módulo A deja de compilar."</i><br>¿Qué diagnóstico técnico describe este diseño?</p>{
+    ~Alta cohesión funcional y bajo acoplamiento de control.
+    =Alto acoplamiento de contenido (patológico) y rotura del encapsulamiento. #Correcto. El acoplamiento de contenido ocurre cuando un módulo depende de la implementación privada de otro.
+    ~Bajo acoplamiento por datos y cohesión secuencial.
+    ~Alto acoplamiento por mensaje con cohesión comunicacional.
+}
+
+::P03_Diferencia_Analisis_Diseno::[html]<p>¿Cuál es la diferencia fundamental entre la fase de <b>Análisis</b> y la de <b>Diseño</b> en el ciclo de vida del software?</p>{
+    ~El Análisis se enfoca en el "Cómo se implementa" y el Diseño en el "Cuánto costará".
+    =El Análisis define el "Qué debe hacer el sistema" (espacio del problema); el Diseño define el "Cómo se estructurará la solución" (espacio de la solución). #Correcto. El análisis modela el problema y el diseño modela la solución técnica.
+    ~El Análisis construye la base de datos y el Diseño elabora la interfaz de usuario.
+    ~No existe diferencia técnica; son términos intercambiables en metodologías ágiles.
+}
+
+::P04_Cohesion_Coincidente::[html]<p>Un sistema tiene una clase <code>Utilidades</code> con 4,000 líneas que gestiona la conexión a la base de datos, valida tarjetas de crédito, formatea fechas y exporta archivos PDF. ¿Cómo se clasifica esta clase en términos de diseño?</p>{
+    ~Alta cohesión funcional y bajo acoplamiento.
+    =Cohesión coincidente (muy baja) y alto acoplamiento hacia múltiples módulos. #Correcto. Agrupa tareas no relacionadas entre sí en una sola clase (antipatrón God Object).
+    ~Cohesión secuencial con diseño modular óptimo.
+    ~Clase polimórfica pura.
+}
+
+::P05_Definicion_Mantenibilidad::[html]<p>En el contexto de calidad del software, ¿qué define con mayor precisión a la <b>mantenibilidad</b>?</p>{
+    ~La capacidad del sistema de operar 24/7 sin caídas de servidor.
+    =La facilidad con la que el software puede evolucionar, corregirse o adaptarse a nuevos requisitos con bajo costo y mínimo riesgo de efectos colaterales. #Correcto. Facilidad y costo de localización y modificación de código.
+    ~La cantidad de usuarios concurrentes que el servidor soporta antes de saturar la memoria RAM.
+    ~La ausencia total de errores sintácticos detectados por el compilador.
+}
+
+::P06_Acoplamiento_Capas::[html]<p>Si un cambio en el esquema de una tabla SQL de la base de datos obliga a modificar la interfaz visual en React y la lógica de negocio en el backend, el sistema sufre de:</p>{
+    ~Alta escalabilidad horizontal.
+    =Acoplamiento excesivo entre capas y falta de abstracción. #Correcto. Falta de desacoplamiento mediante modelos de dominio y DTOs.
+    ~Violación del principio de sustitución de Liskov en la base de datos.
+    ~Cohesión comunicacional perfecta.
+}
+
+::P07_Escalabilidad_Vertical_vs_Horizontal::[html]<p>La <b>escalabilidad vertical</b> se diferencia de la <b>escalabilidad horizontal</b> en que la primera:</p>{
+    ~Agrega más nodos o servidores al clúster de ejecución.
+    =Incrementa los recursos de hardware (CPU, RAM, disco) de una única máquina existente. #Correcto. Escalar verticalmente es repotenciar el mismo nodo.
+    ~Permite que el código sea refactorizado sin detener el servicio.
+    ~Divide el código en microservicios independientes.
+}
+
+// --- BLOQUE 2: Principios SOLID ---
+
+::P08_SRP_Diagnostico::[html]<p>La clase <code>FacturacionService</code> realiza dos tareas: calcula el total con impuestos y guarda el registro en la base de datos ejecutando <code>INSERT INTO facturas...</code>. Si el motor migra de MySQL a PostgreSQL, esta clase debe modificarse. ¿Qué regla de SRP se está violando?</p>{
+    =La clase tiene más de una razón para cambiar (lógica de cálculo fiscal y persistencia técnica). #Correcto. SRP exige una única responsabilidad o actor de cambio.
+    ~La clase no implementa herencia múltiple.
+    ~Toda clase que haga cálculos debe ser estática.
+    ~La base de datos debe consultar directamente a la interfaz de usuario.
+}
+
+::P09_SRP_Refactorizacion::[html]<p>¿Cuál es la solución adecuada para refactorizar la clase <code>FacturacionService</code> y cumplir estrictamente con SRP?</p>{
+    ~Unir toda la lógica en un único método <code>calcularYGuardarTodo()</code>.
+    =Separar la clase en <code>CalculadoraImpuestos</code> (lógica de negocio) y <code>FacturaRepository</code> (persistencia de datos). #Correcto. Desacopla dominio de infraestructura.
+    ~Declarar todos los atributos como públicos para no usar métodos get y set.
+    ~Heredar <code>FacturacionService</code> directamente del driver JDBC.
+}
+
+::P10_OCP_Problema::[html]<p>Observa el siguiente código:<br><pre><code>public class DescuentoService {\n    public double aplicarDescuento(String tipo, double total) {\n        if (tipo.equals("REGULAR")) return total * 0.95;\n        else if (tipo.equals("VIP")) return total * 0.85;\n        return total;\n    }\n}</code></pre>Si el negocio crea el cliente "PLATINUM", ¿qué problema de diseño presenta esta solución frente a OCP?</p>{
+    ~Ninguno, los condicionales son la forma más eficiente de extender software.
+    =Obliga a modificar el código fuente existente y recompilar la clase, arriesgando regresiones en los tipos anteriores. #Correcto. La clase no está cerrada a la modificación.
+    ~La clase no maneja excepciones de memoria.
+    ~Se debe sustituir la cadena por enteros para que sea OCP.
+}
+
+::P11_OCP_Solucion_Polimorfica::[html]<p>¿Cómo se rediseña el cálculo de descuentos anterior para cumplir rigurosamente con el principio Open/Closed (OCP)?</p>{
+    ~Cambiar los <code>if-else</code> por un bloque <code>switch-case</code> con un caso <code>default</code>.
+    =Definir una interfaz <code>EstrategiaDescuento</code> con el método <code>calcular(total)</code> y crear clases separadas para cada tipo de cliente. #Correcto. Patrón Strategy / Abstracción polimórfica.
+    ~Colocar los porcentajes en un archivo de texto plano y leerlos con un bucle <code>while</code>.
+    ~Crear una subclase por cada cliente sobrescribiendo el método completo.
+}
+
+::P12_LSP_Ave_Pinguino::[html]<p>Analiza el siguiente escenario:<br><pre><code>class Ave { public void volar() { ... } }\nclass Pinguino extends Ave {\n    @Override public void volar() {\n        throw new UnsupportedOperationException("No vuela");\n    }\n}</code></pre>Si una función cliente itera sobre <code>List&lt;Ave&gt;</code> invocando <code>.volar()</code>, fallará con <code>Pinguino</code>. ¿Por qué esto rompe LSP?</p>{
+    =Porque <code>Pinguino</code> no puede sustituir a su clase base <code>Ave</code> sin alterar el comportamiento esperado por el cliente. #Correcto. Rompe el contrato de comportamiento del supertipo.
+    ~Porque los pingüinos debieron heredar de la clase <code>Pez</code>.
+    ~Porque Java prohíbe lanzar excepciones en métodos sobrescritos.
+    ~Porque el método <code>volar</code> debería ser privado en la clase base.
+}
+
+::P13_LSP_Reglas_Contrato::[html]<p>En el marco del Principio de Sustitución de Liskov (LSP), una subclase que sobrescribe un método de la superclase:</p>{
+    ~Puede exigir precondiciones más estrictas (más requisitos) que la clase padre.
+    =No puede reforzar las precondiciones (debe aceptar al menos lo mismo que el padre) ni debilitar las postcondiciones. #Correcto. Las precondiciones no pueden ser más fuertes ni las postcondiciones más débiles.
+    ~Debe devolver siempre <code>null</code> para no romper la memoria.
+    ~Puede cambiar arbitrariamente los tipos de retorno a tipos incompatibles.
+}
+
+::P14_ISP_Interfaces_Obesas::[html]<p>Se define una interfaz <code>OperacionesEmpleado</code> con métodos <code>programarSoftware()</code>, <code>liquidarNomina()</code> y <code>realizarMantenimiento()</code>. Un <code>ProgramadorJunior</code> se ve obligado a dejar métodos vacíos o lanzar excepciones. ¿Cuál es la corrección según ISP?</p>{
+    ~Dejar que la clase lance excepciones de tipo <code>RuntimeException</code>.
+    =Segregar la interfaz grande en interfaces de rol más pequeñas y específicas (ej. <code>Desarrollador</code>, <code>Contable</code>). #Correcto. Ningún cliente debe depender de métodos que no usa.
+    ~Crear una clase abstracta intermedia con métodos privados.
+    ~Reemplazar los métodos por un único método <code>trabajar()</code>.
+}
+
+::P15_DIP_Diagnostico::[html]<p>Un servicio de pagos tiene este constructor:<br><pre><code>public class PedidoService {\n    private MySQLDatabase baseDatos;\n    public PedidoService() {\n        this.baseDatos = new MySQLDatabase();\n    }\n}</code></pre>¿Qué regla de DIP se vulnera directamente aquí?</p>{
+    =El módulo de alto nivel (<code>PedidoService</code>) depende directamente de un módulo de bajo nivel e implementación concreta (<code>MySQLDatabase</code>). #Correcto. Se debe depender de abstracciones, no de concreciones.
+    ~No se puede usar la palabra reservada <code>new</code> dentro de ningún archivo Java.
+    ~Las bases de datos nunca deben ser clases; deben ser interfaces.
+    ~La clase <code>MySQLDatabase</code> debería heredar de <code>PedidoService</code>.
+}
+
+::P16_DIP_Inyeccion_Dependencias::[html]<p>¿Cómo se corrige la violación de DIP del servicio <code>PedidoService</code> anterior?</p>{
+    ~Cambiando <code>MySQLDatabase</code> por <code>OracleDatabase</code> instanciada en el mismo constructor.
+    =Creando una interfaz <code>RepositorioDatos</code> e inyectándola al <code>PedidoService</code> a través de su constructor. #Correcto. Inversión de dependencias mediante abstracción e inyección.
+    ~Declarando la variable <code>baseDatos</code> como <code>public static</code> global.
+    ~Eliminando la base de datos y guardando todo en variables locales en memoria.
+}
+
+::P17_SOLID_Sobreingenieria::[html]<p>Un desarrollador afirma: <i>"Para que mi código sea SOLID, creé una interfaz para cada clase de mi sistema y ninguna clase tiene más de un método."</i> ¿Cuál es la crítica técnica correcta?</p>{
+    ~Es una excelente práctica que garantiza código perfecto.
+    =Es una sobreingeniería que genera fragmentación innecesaria, complejidad accidental y antipatrones sin aportar valor real. #Correcto. Los principios deben aplicarse pragmáticamente según la variabilidad requerida.
+    ~SOLID prohíbe tener más de tres interfaces en todo el proyecto.
+    ~Las interfaces solo deben crearse si el cliente paga por el mantenimiento.
+}
+
+// --- BLOQUE 3: Modelado UML - Casos de Uso ---
+
+::P18_CasosDeUso_Actores::[html]<p>En un sistema bancario automatizado, el <i>"Servicio Externo de Buró de Crédito"</i> responde consultas vía API REST y el <i>"Temporizador del Sistema"</i> dispara el corte a medianoche. ¿Cómo deben modelarse en UML?</p>{
+    ~Como casos de uso, porque ejecutan acciones dentro del sistema.
+    =Como Actores (actores no humanos / secundarios o temporales), ya que interactúan desde fuera de los límites del sistema. #Correcto. Un actor es cualquier entidad externa que interactúa con el sistema.
+    ~Como clases con visibilidad privada.
+    ~No deben incluirse en el diagrama porque no son personas físicas.
+}
+
+::P19_CasosDeUso_Include::[html]<p>En un sistema universitario, tanto <i>"Matricular Materia"</i> como <i>"Consultar Historial"</i> requieren obligatoriamente que el alumno esté autenticado mediante <i>"Validar Credenciales"</i>. ¿Cómo se modela esta relación?</p>{
+    ~Con una flecha discontinua <code>&lt;&lt;extend&gt;&gt;</code> desde <i>"Validar Credenciales"</i> hacia los casos de uso.
+    =Con una flecha discontinua <code>&lt;&lt;include&gt;&gt;</code> que apunta desde los casos base hacia <i>"Validar Credenciales"</i>. #Correcto. <code>&lt;&lt;include&gt;&gt;</code> indica inclusión obligatoria y apunta al caso incluido.
+    ~Con una línea sólida de asociación bidireccional entre los casos de uso.
+    ~Como una generalización donde <i>"Validar Credenciales"</i> es la clase padre.
+}
+
+::P20_CasosDeUso_Extend::[html]<p>Al modelar <i>"Comprar Boleto de Avión"</i>, un usuario puede opcionalmente adquirir un <i>"Seguro de Viaje"</i> solo si el vuelo es internacional. ¿Cómo se representa esto correctamente?</p>{
+    ~<code>&lt;&lt;include&gt;&gt;</code> obligatorio sin condición.
+    =<code>&lt;&lt;extend&gt;&gt;</code> con la flecha apuntando desde el caso extensor (<i>"Adquirir Seguro"</i>) hacia el caso base (<i>"Comprar Boleto"</i>), condicionado a un punto de extensión. #Correcto. <code>&lt;&lt;extend&gt;&gt;</code> apunta del opcional al caso base.
+    ~<code>&lt;&lt;extend&gt;&gt;</code> con la flecha apuntando desde <i>"Comprar Boleto"</i> hacia <i>"Adquirir Seguro"</i>.
+    ~Mediante una relación de composición de clases.
+}
+
+::P21_CasosDeUso_Generalizacion_Actores::[html]<p>En un hospital, el <i>Médico General</i> y el <i>Médico Especialista</i> pueden <i>"Consultar Expediente"</i>, pero solo el <i>Médico Especialista</i> puede <i>"Ordenar Cirugía Compleja"</i>. ¿Cómo se modela esto con elegancia?</p>{
+    ~Duplicar todas las relaciones conectando a ambos actores a cada caso de uso.
+    =Crear una relación de generalización/herencia donde <i>Médico Especialista</i> hereda del actor base <i>Médico General</i>. #Correcto. La herencia de actores reutiliza permisos y asociaciones del actor general.
+    ~Usar una relación <code>&lt;&lt;extend&gt;&gt;</code> entre los dos actores.
+    ~Eliminar al <i>Médico General</i> del diagrama.
+}
+
+::P22_CasosDeUso_Precondiciones::[html]<p>En la especificación textual del caso de uso <i>"Transferir Dinero"</i>, ¿cuál de los siguientes enunciados representa una <b>Precondición</b> válida?</p>{
+    ~"El saldo de la cuenta destino se incrementó en el monto transferido."
+    ="El usuario ha iniciado sesión y la cuenta de origen dispone de un saldo igual o mayor al monto a transferir." #Correcto. Es el estado requerido del sistema antes de iniciar la ejecución.
+    ~"El sistema envía un correo de confirmación al usuario."
+    ~"El usuario hace clic en el botón Confirmar Transferencia."
+}
+
+::P23_CasosDeUso_Error_Nivel_Abstraccion::[html]<p>Un estudiante dibuja flechas continuas entre los casos de uso: <i>"Ingresar Usuario"</i> &rarr; <i>"Ingresar Clave"</i> &rarr; <i>"Presionar Botón"</i>. ¿Qué error metodológico cometió?</p>{
+    ~Olvidó colorear los óvalos.
+    =Trató el diagrama de casos de uso como un diagrama de flujo de datos o pasos algorítmicos secuenciales, violando el nivel de abstracción de UML. #Correcto. Un caso de uso representa un objetivo de valor, no pasos de UI.
+    ~Debió usar <code>&lt;&lt;extend&gt;&gt;</code> entre cada clic del usuario.
+    ~No se pueden ingresar claves en un caso de uso.
+}
+
+// --- BLOQUE 4: Modelado UML - Diagramas de Clases ---
+
+::P24_Clases_Modificadores_Visibilidad::[html]<p>Considere la siguiente definición en un diagrama de clases:<br><code>- saldo: Dinero = 0.0</code><br><code>+ consignar(in monto: Dinero): Boolean</code><br><code># registrarAuditoria(): Void</code><br>¿Cuáles son las visibilidades en su orden respectivo?</p>{
+    =Privado (-), Público (+), Protegido (#). #Correcto. Notación oficial UML: - privado, + público, # protegido, ~ paquete.
+    ~Público, Privado, Paquete.
+    ~Protegido, Público, Privado.
+    ~Privado, Estático, Final.
+}
+
+::P25_Clases_Composicion_vs_Agregacion::[html]<p>Considere la relación entre <code>Edificio</code> y <code>Habitacion</code> (al demoler el edificio se destruyen sus habitaciones), frente a <code>Empresa</code> y <code>Empleado</code> (si la empresa quiebra, los empleados siguen existiendo). ¿Qué relaciones representan esto?</p>{
+    ~Agregación para Edificio-Habitación; Composición para Empresa-Empleado.
+    =Composición (rombo relleno negro) para Edificio-Habitación; Agregación (rombo hueco) para Empresa-Empleado. #Correcto. Composición = ciclo de vida coincidente; Agregación = ciclos de vida independientes.
+    ~Generalización para ambos casos.
+    ~Dependencia débil en ambos casos.
+}
+
+::P26_Clases_Multiplicidad::[html]<p>Un <code>Curso</code> puede tener entre 0 y 40 <code>Estudiante</code>s inscritos, y un estudiante puede estar matriculado en un mínimo de 1 y un máximo de 6 cursos. ¿Cómo se rotula la multiplicidad en la asociación <code>Curso</code> --- <code>Estudiante</code>?</p>{
+    =En el extremo de <code>Estudiante</code>: <code>0..40</code>; en el extremo de <code>Curso</code>: <code>1..6</code>. #Correcto. La multiplicidad junto a la clase indica con cuántas instancias de ella se relaciona una instancia opuesta.
+    ~En el extremo de <code>Estudiante</code>: <code>1..6</code>; en el extremo de <code>Curso</code>: <code>0..40</code>.
+    ~En ambos extremos: <code>*</code>.
+    ~<code>1..*</code> en el extremo de Estudiante y <code>0..1</code> en el extremo de Curso.
+}
+
+::P27_Clases_Herencia_vs_Realizacion::[html]<p>En un diagrama de clases, ¿cuál es la diferencia entre una flecha con <b>línea continua y triángulo cerrado hueco</b> frente a una con <b>línea discontinua y triángulo cerrado hueco</b>?</p>{
+    =La línea continua representa Generalización/Herencia de clases; la línea discontinua representa Realización/Implementación de una Interfaz. #Correcto. Continua = herencia; discontinua = implementación de interfaz.
+    ~La continua es agregación y la discontinua es composición.
+    ~La continua indica dependencia débil y la discontinua herencia múltiple.
+    ~Son idénticas y el estándar permite usarlas indistintamente.
+}
+
+::P28_Clases_Abstractas_Notacion::[html]<p>En la notación estándar de UML, ¿cómo se distingue visualmente que una clase o un método es <b>abstracto</b>?</p>{
+    ~Su nombre se escribe subrayado.
+    =Su nombre se escribe en tipografía <i>cursiva (itálica)</i> o se coloca la propiedad <code>{abstract}</code>. #Correcto. En UML lo abstracto va en cursiva y lo estático subrayado.
+    ~Se antepone el símbolo <code>$</code> al nombre de la clase.
+    ~Se dibuja el recuadro con bordes dobles.
+}
+
+::P29_Clases_Dependencia_Uso::[html]<p>La clase <code>ReporteGenerator</code> contiene el método <code>exportarPDF()</code> que instancia temporalmente <code>LibreriaPDF</code> como variable local sin guardar atributo permanente. ¿Qué relación UML modela esto?</p>{
+    ~Composición estricta.
+    =Dependencia o relación de uso (flecha discontinua simple <code>--&gt;</code>). #Correcto. Modela relaciones transitorias de uso de corto plazo.
+    ~Herencia múltiple.
+    ~Agregación compartida con rombo negro.
+}
+
+::P30_Clases_Clase_Asociacion::[html]<p>Un <code>Médico</code> atiende a muchos <code>Paciente</code>s y un <code>Paciente</code> tiene muchos <code>Médico</code>s. Se debe almacenar <code>fechaConsulta</code> y <code>diagnostico</code> de cada atención. ¿Cuál es el modelado UML adecuado?</p>{
+    ~Colocar <code>fechaConsulta</code> como atributo en <code>Médico</code>.
+    =Modelar una <b>Clase de Asociación</b> conectada con línea discontinua a la asociación entre <code>Médico</code> y <code>Paciente</code>. #Correcto. Permite asociar atributos a la relación de muchos a muchos.
+    ~Forzar una relación de herencia entre <code>Médico</code> y <code>Paciente</code>.
+    ~Crear una interfaz vacía sin atributos.
+}

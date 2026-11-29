@@ -1,2 +1,7 @@
 *.bak
 *Propuesta Solucion*.md
+
+.gradle/
+build/
+
+bin/
